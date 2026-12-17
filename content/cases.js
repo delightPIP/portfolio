@@ -244,10 +244,10 @@ export const cases = [
     slug: "final",
     status: "locked",
     title: "최종 프로젝트",
-    summary: "출시 후 숫자로 고치기",
+    summary: "DoDay의 숫자를 재고, 하나를 고쳐 다시 재기",
     kind: "4차",
     meta: "3주 · 준비 중",
-    cardResult: "출시한 뒤 사용 숫자를 보고 고치는 경험을 여기서 채웁니다.",
+    cardResult: "“한 주에 하루 마감을 끝낸 날 수”의 기준값을 재고, 한 가지를 고친 뒤 전후를 비교합니다. 아직 시작 전입니다.",
   },
 ];
 
