@@ -13,7 +13,7 @@ export const site = {
     },
     {
       title: "출시까지 끌고 가기",
-      body: "DoDay를 iOS · iPad · Mac App Store에 공개했고, grep은 8일 만에 데모를 발표했습니다.",
+      body: "DoDay를 16일 만에 iPhone · iPad · Mac App Store에 공개했고, grep은 8일 만에 데모를 발표했습니다.",
       source: "DoDay · grep",
     },
     {

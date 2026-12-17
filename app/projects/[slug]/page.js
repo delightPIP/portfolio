@@ -88,11 +88,11 @@ export default async function CasePage({ params }) {
         <div className="change">
           <div className="split">
             <div className="box is-soft">
-              <h3>설문 전</h3>
+              <h3>{c.result.beforeAfter.beforeLabel}</h3>
               <p>{c.result.beforeAfter.before}</p>
             </div>
             <div className="box is-accent">
-              <h3>설문 후</h3>
+              <h3>{c.result.beforeAfter.afterLabel}</h3>
               <p>{c.result.beforeAfter.after}</p>
             </div>
           </div>
@@ -107,6 +107,7 @@ export default async function CasePage({ params }) {
       </Section>
 
       <Section n={6} id="links" title="링크">
+        {c.linksNote ? <p className="muted">{c.linksNote}</p> : null}
         <ul className="links">
           {c.links.map((l) => (
             <li key={l.href}>
