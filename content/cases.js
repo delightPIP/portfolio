@@ -229,10 +229,11 @@ export const cases = [
       "사용자 조사 없이 시작해, 쓰는 사람이 있는지 확인하기 전에 범위가 iPad와 Mac까지 커졌습니다.",
       "다음에는 “지금 종이로 주에 며칠 쓰는가” 같은 기준값부터 확인합니다.",
     ],
-    links: [],
-    linksNote: "App Store 주소는 확인한 뒤 넣습니다. 코드 저장소는 비공개입니다.",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/kr/app/doday-%ED%95%98%EB%A3%A8-%EA%B3%84%ED%9A%8D%EA%B3%BC-%ED%95%9C-%EC%9D%BC-%EA%B8%B0%EB%A1%9D/id6835440331", note: "iPhone · iPad · Mac" },
+    ],
+    linksNote: "코드 저장소는 비공개입니다.",
     todo: [
-      "App Store 주소",
       "시연 영상",
       "Threads 숫자(3,773명이 봄 · 반응 150건)를 넣을지 — 저장소에 근거 자료 없음",
       "다운로드 · 사용자 수",
