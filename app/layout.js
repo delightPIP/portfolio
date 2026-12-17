@@ -18,6 +18,7 @@ export default function RootLayout({ children }) {
             <nav className="top-nav" aria-label="주요 메뉴">
               <Link href="/#projects">프로젝트</Link>
               <Link href="/#about">소개</Link>
+              <Link href="/#decisions">결정 기록</Link>
               <Link href="/#contact">연락</Link>
             </nav>
           </div>

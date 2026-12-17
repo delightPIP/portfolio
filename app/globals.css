@@ -129,10 +129,18 @@ a.card:hover { border-color: var(--accent); }
 .dots li + li { margin-top: var(--s1); }
 .dots li::before { content: ""; position: absolute; left: 6px; top: 0.75em; width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); }
 
-.decisions { margin-top: var(--s3); counter-reset: d; }
-.decisions li { counter-increment: d; padding: var(--s3) 0; border-top: 1px solid var(--line); }
-.decisions h3 { font-size: var(--fs-sub); margin-bottom: var(--s1); }
-.decisions h3::before { content: counter(d) ". "; color: var(--accent); }
+/* 결정 기록 — 이 사이트의 기본 단위 (DESIGN.md "결정 기록") */
+.records { margin-top: var(--s3); border-bottom: 1px solid var(--line); }
+.record { padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.record-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); margin-bottom: var(--s1); }
+.record-date { font-size: var(--fs-small); color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 48px; }
+.record-title { font-size: var(--fs-sub); margin-bottom: var(--s2); }
+.record-body > div { display: grid; grid-template-columns: 112px 1fr; gap: var(--s2); }
+.record-body > div + div { margin-top: var(--s1); }
+.record-body dt { font-size: var(--fs-small); color: var(--text-muted); line-height: 1.95; }
+.section-lead { margin: calc(var(--s2) * -1) 0 var(--s3); max-width: 720px; color: var(--text-muted); }
+.card-decisions { padding-top: var(--s2); border-top: 1px solid var(--line); }
+.card-decisions .dots { margin-top: var(--s1); }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
 .box { padding: var(--s3); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -158,5 +166,8 @@ a.card:hover { border-color: var(--accent); }
 @media (max-width: 640px) {
   .strengths, .split, .numbers { grid-template-columns: 1fr; }
   .tools-row { grid-template-columns: 1fr; gap: 0; }
+  .record-body > div { grid-template-columns: 1fr; gap: 0; }
+  .record-body dt { line-height: 1.7; }
+  .top-nav { gap: 0; }
   .top-nav a { padding: 0 var(--s1); }
 }

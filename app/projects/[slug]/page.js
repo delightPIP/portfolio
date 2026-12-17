@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cases, getCase } from "@/content/cases";
 import { site } from "@/content/site";
+import DecisionList from "@/components/DecisionList";
 
 export const dynamicParams = false;
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }) {
 
 const steps = [
   ["problem", "문제"],
-  ["decisions", "내 역할 · 판단"],
+  ["decisions", "내 역할 · 결정 기록"],
   ["process", "과정"],
   ["result", "결과"],
   ["learned", "배운 점"],
@@ -56,16 +57,9 @@ export default async function CasePage({ params }) {
         <ul className="dots">{c.problem.points.map((p) => <li key={p}>{p}</li>)}</ul>
       </Section>
 
-      <Section n={2} id="decisions" title="내 역할 · 판단">
+      <Section n={2} id="decisions" title="내 역할 · 결정 기록">
         <p>{c.decisions.lead}</p>
-        <ol className="decisions">
-          {c.decisions.items.map((d) => (
-            <li key={d.title}>
-              <h3>{d.title}</h3>
-              <p>{d.body}</p>
-            </li>
-          ))}
-        </ol>
+        <DecisionList items={c.decisions.items} />
       </Section>
 
       <Section n={3} id="process" title="과정">

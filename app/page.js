@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { cases } from "@/content/cases";
+import DecisionList from "@/components/DecisionList";
 
 const statusLabel = { done: "케이스 보기", writing: "케이스 작성 중", locked: "준비 중" };
 
@@ -14,6 +15,12 @@ function ProjectCard({ item }) {
         <p className="small muted">{item.meta}</p>
       </div>
       <p className="card-result">{item.cardResult}</p>
+      {item.cardDecisions ? (
+        <div className="card-decisions">
+          <p className="small muted">정한 것</p>
+          <ul className="dots small">{item.cardDecisions.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+      ) : null}
       <span className={item.status === "done" ? "card-more" : "small muted"}>
         {statusLabel[item.status]}{item.status === "done" ? " →" : ""}
       </span>
@@ -45,6 +52,7 @@ export default function Home() {
 
       <section id="projects" className="wrap-wide section">
         <h2 className="section-title">프로젝트</h2>
+        <p className="section-lead">{site.concept}</p>
         <ul className="cards">
           {cases.map((c) => (
             <li key={c.slug}><ProjectCard item={c} /></li>
@@ -65,6 +73,12 @@ export default function Home() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section id="decisions" className="wrap section">
+        <h2 className="section-title">이 사이트의 결정 기록</h2>
+        <p className="section-lead">이 사이트도 같은 방식으로 만들었습니다. AI와 함께 만들면서 내가 정한 것과 AI 제안을 받아들인 것을 나눠 적었습니다.</p>
+        <DecisionList items={site.siteDecisions} />
       </section>
 
       <section id="contact" className="wrap section">
