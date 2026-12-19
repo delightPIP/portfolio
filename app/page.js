@@ -1,95 +1,139 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { cases } from "@/content/cases";
-import DecisionList from "@/components/DecisionList";
+import DecisionRow from "@/components/DecisionRow";
 
-const statusLabel = { done: "케이스 보기", writing: "케이스 작성 중", locked: "준비 중" };
+// 첫 화면: 빌보드(이름 · 직군 · 한 줄 소개 · 역량 3) → 프로젝트 줄 → 결정 기록 줄 → 소개 → 이 사이트의 결정 → 연락
+const featured = cases.find((c) => c.slug === "grep");
+// 빌보드 배경은 장식 그림이다. 글자가 적은 DoDay 다크 화면을 오른쪽에 깐다.
+const billboardArt = cases.find((c) => c.slug === "doday").art.src;
 
-function ProjectCard({ item }) {
-  const inner = (
+function TitleCard({ item }) {
+  const done = item.status === "done";
+  const body = (
     <>
-      <span className={item.status === "done" ? "tag" : "tag is-plain"}>{item.kind}</span>
-      <div>
-        <h3 className="card-title">{item.title}</h3>
-        <p className="muted">{item.summary}</p>
-        <p className="small muted">{item.meta}</p>
+      <div className="title-art">
+        {item.art ? <img src={item.art.src} alt="" loading="lazy" width="1920" height="1080" /> : null}
+        {done ? (
+          <span className="title-badge">
+            {item.logo ? <img src={item.logo} alt="" width="32" height="32" loading="lazy" /> : null}
+            <strong>{item.title}</strong>
+          </span>
+        ) : (
+          <span className="lock"><strong>{item.title}</strong><span>준비 중</span></span>
+        )}
       </div>
-      <p className="card-result">{item.cardResult}</p>
-      {item.cardDecisions ? (
-        <div className="card-decisions">
-          <p className="small muted">정한 것</p>
-          <ul className="dots small">{item.cardDecisions.map((t) => <li key={t}>{t}</li>)}</ul>
-        </div>
-      ) : null}
-      <span className={item.status === "done" ? "card-more" : "small muted"}>
-        {statusLabel[item.status]}{item.status === "done" ? " →" : ""}
-      </span>
+      <div className="title-body">
+        <p className="title-meta">
+          <span className="kind">{item.kind}</span>
+          <span>{item.meta}</span>
+        </p>
+        <p className="title-summary">{item.summary}</p>
+        <p className="title-result">{item.cardResult}</p>
+        {done ? <span className="title-more">케이스 보기 →</span> : null}
+      </div>
     </>
   );
-  if (item.status === "done") {
-    return <Link href={`/projects/${item.slug}`} className="card">{inner}</Link>;
+  if (done) {
+    return <Link href={`/projects/${item.slug}`} className="title-card" aria-label={`${item.title} 케이스 보기 — ${item.summary}`}>{body}</Link>;
   }
-  return <div className="card is-quiet">{inner}</div>;
+  return <div className="title-card is-locked">{body}</div>;
 }
 
 export default function Home() {
+  const done = cases.filter((c) => c.status === "done");
   return (
     <>
-      <section className="wrap-wide hero">
-        <p className="hero-role"><strong>{site.name}</strong> · {site.role}</p>
-        <h1 className="hero-tagline">{site.tagline}</h1>
-        <p className="hero-bg muted">{site.background}</p>
-        <ul className="strengths">
-          {site.strengths.map((s) => (
-            <li key={s.title}>
-              <h2 className="strength-title">{s.title}</h2>
-              <p>{s.body}</p>
-              <span className="strength-source small muted">근거: {s.source}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="projects" className="wrap-wide section">
-        <h2 className="section-title">프로젝트</h2>
-        <p className="section-lead">{site.concept}</p>
-        <ul className="cards">
-          {cases.map((c) => (
-            <li key={c.slug}><ProjectCard item={c} /></li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="about" className="wrap section">
-        <h2 className="section-title">소개</h2>
-        <div className="prose">
-          {site.about.map((p) => <p key={p}>{p}</p>)}
+      <section className="billboard" aria-labelledby="who">
+        <div className="billboard-art" style={{ backgroundImage: `url(${billboardArt})` }} aria-hidden="true" />
+        <div className="wrap-wide billboard-inner">
+          <p className="billboard-role">
+            <span className="mark">{site.role}</span>
+            <span>개발 5년 8개월 → PO</span>
+          </p>
+          <h1 className="billboard-name" id="who">{site.name}</h1>
+          <p className="billboard-tagline">{site.tagline}</p>
+          <p className="billboard-bg">{site.background}</p>
+          <div className="button-row">
+            <Link className="button is-primary" href={`/projects/${featured.slug}`}>대표 케이스 보기</Link>
+            <a className="button" href="#contact">연락하기</a>
+          </div>
+          <h2 className="sr-only">대표 역량 3</h2>
+          <ol className="strengths">
+            {site.strengths.map((s, i) => (
+              <li className="strength" key={s.title}>
+                <span className="strength-no">역량 {String(i + 1).padStart(2, "0")}</span>
+                <h3 className="strength-title">{s.title}</h3>
+                <p className="strength-body">{s.body}</p>
+                <span className="strength-source">근거: {s.source}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-        <dl className="tools">
-          {site.tools.map((t) => (
-            <div className="tools-row" key={t.label}>
-              <dt>{t.label}</dt>
-              <dd>{t.items}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
-      <section id="decisions" className="wrap section">
-        <h2 className="section-title">이 사이트의 결정 기록</h2>
-        <p className="section-lead">이 사이트도 같은 방식으로 만들었습니다. AI와 함께 만들면서 내가 정한 것과 AI 제안을 받아들인 것을 나눠 적었습니다.</p>
-        <DecisionList items={site.siteDecisions} />
-      </section>
-
-      <section id="contact" className="wrap section">
-        <h2 className="section-title">연락</h2>
-        <ul className="contact-list">
-          {site.contact.email ? (
-            <li><a className="button" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
-          ) : null}
-          <li><a className="button" href={site.contact.github}>GitHub</a></li>
+      <section id="projects" className="row wrap-wide" aria-labelledby="projects-title">
+        <div className="row-head">
+          <h2 className="row-title" id="projects-title">프로젝트</h2>
+          <span className="row-note">{site.concept}</span>
+        </div>
+        <ul className="track">
+          {cases.map((c) => <li key={c.slug}><TitleCard item={c} /></li>)}
         </ul>
       </section>
+
+      <div id="decisions">
+        {done.map((c) => (
+          <DecisionRow
+            key={c.slug}
+            id={`decisions-${c.slug}`}
+            title={`${c.title}의 결정 기록`}
+            href={`/projects/${c.slug}#decisions`}
+            note={`방향을 바꾼 결정 ${c.decisions.items.length}건 중 3건 · 전부는 케이스에서`}
+            items={(c.home ?? [0, 1, 2]).map((i) => ({ ...c.decisions.items[i], no: i + 1 }))}
+          />
+        ))}
+      </div>
+
+      <section id="about" className="row wrap-wide" aria-labelledby="about-title">
+        <div className="row-head">
+          <h2 className="row-title" id="about-title">소개</h2>
+        </div>
+        <div className="about">
+          <div className="prose">
+            {site.about.map((p) => <p key={p}>{p}</p>)}
+          </div>
+          <dl className="meta-list">
+            {site.tools.map((t) => (
+              <div key={t.label}>
+                <dt>{t.label}</dt>
+                <dd>{t.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <DecisionRow
+        id="site-decisions"
+        title="이 사이트의 결정 기록"
+        note="AI와 만들면서 내가 정한 것과 AI 제안을 나눠 적었습니다"
+        items={site.siteDecisions}
+        limit={3}
+      />
+
+      <div className="wrap-wide">
+        <section id="contact" className="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">연락</h2>
+          <p>케이스에 적은 결정에 대해 무엇이든 물어봐 주세요.</p>
+          <div className="button-row">
+            {site.contact.email ? (
+              <a className="button is-primary" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            ) : null}
+            <a className={site.contact.email ? "button" : "button is-primary"} href={site.contact.github}>GitHub</a>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

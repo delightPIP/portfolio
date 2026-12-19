@@ -8,8 +8,14 @@ export const cases = [
     status: "done",
     title: "grep",
     summary: "저장해 둔 자료를 골라 AI 도구에 넘기는 서비스",
-    kind: "2차 프로젝트",
+    kind: "캠프 팀 프로젝트",
     meta: "2인 팀의 PO · 2026.11.24 ~ 12.01",
+    // 화면에 보이는 사실 칩. 모두 아래 글에 이미 있는 사실이다.
+    facts: ["2026", "8일", "2인 팀(PO · 개발)", "웹 데모"],
+    art: { src: "/art/grep-find.jpg", alt: "grep 웹 데모 사용법 영상의 한 장면. 최근 저장한 자료가 날짜 · AI 요약과 함께 목록으로 보이고, 찾기를 입력하는 중이다." },
+    logo: "/art/grep-icon.png",
+    // 첫 화면 결정 줄에 보일 3건(decisions.items 의 순서). grep은 세 가지 배지가 모두 보이게 골랐다(DoDay 기록에는 혼합 결정이 없어 두 가지).
+    home: [0, 1, 3],
     cardResult: "설문 12명의 답으로 먼저 만들 기능을 바꾸고, 8일 만에 데모를 발표했습니다.",
     cardDecisions: ["AI 도구와 경쟁하지 않는다", "인터뷰를 빼고 한계로 밝힌다", "“언제 저장했는지”로 찾기를 먼저"],
     problem: {
@@ -126,6 +132,10 @@ export const cases = [
     summary: "하루의 계획과 실제를 나란히 적는 기록 앱",
     kind: "개인 프로젝트",
     meta: "제품 책임자 · 2026.11.16 ~ 현재",
+    facts: ["2026", "16일 만에 App Store", "혼자 · AI 에이전트", "iPhone · iPad · Mac"],
+    art: { src: "/art/doday-dark.jpg", alt: "DoDay Mac 앱의 다크 화면. 시간대별로 왼쪽에 계획, 오른쪽에 실제로 한 일을 적는다." },
+    logo: "/art/doday-logo.png",
+    home: [0, 3, 4],
     cardResult: "결정 100건을 기록하며, 혼자 쓰려던 앱을 16일 만에 App Store에 공개했습니다.",
     cardDecisions: ["퍼센트 · 취소선을 쓰지 않는다", "Windows와 브라우저 제공을 멈춘다", "개인용에서 App Store 공개로"],
     problem: {
@@ -245,7 +255,7 @@ export const cases = [
     status: "locked",
     title: "최종 프로젝트",
     summary: "DoDay의 숫자를 재고, 하나를 고쳐 다시 재기",
-    kind: "4차",
+    kind: "다음 프로젝트",
     meta: "3주 · 준비 중",
     cardResult: "“한 주에 하루 마감을 끝낸 날 수”의 기준값을 재고, 한 가지를 고친 뒤 전후를 비교합니다. 아직 시작 전입니다.",
   },
