@@ -104,8 +104,8 @@ a:hover { text-decoration-thickness: 2px; }
 .billboard-role { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); color: var(--text-muted); font-size: var(--fs-small); font-weight: 600; }
 .billboard-role .mark { color: var(--accent-2); }
 .billboard-name { margin-top: var(--s2); font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.billboard-tagline { margin-top: var(--s2); max-width: 680px; font-size: var(--fs-hero); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
-.billboard-bg { margin-top: var(--s2); max-width: 560px; color: var(--text); opacity: 0.85; }
+.billboard-tagline { margin-top: var(--s2); max-width: 760px; white-space: pre-line; font-size: var(--fs-hero); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.billboard-bg { margin-top: var(--s2); max-width: 560px; white-space: pre-line; color: var(--text); opacity: 0.85; }
 .billboard .button-row { margin-top: var(--s3); }
 .facts { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s3); }
 .fact { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--text); font-size: var(--fs-small); font-weight: 600; background: rgba(19,20,23,0.5); }
@@ -129,6 +129,17 @@ a:hover { text-decoration-thickness: 2px; }
 .strength-body { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
 .strength-source { color: var(--text-muted); font-size: 13px; }
 
+/* PO로서 한 일 — 카드가 아니라 표처럼 읽히는 줄. 역할 · 한 일 · 숫자 · 근거 */
+.roles { border-top: 1px solid var(--line); }
+.role { display: grid; grid-template-columns: 168px minmax(0, 1fr) 216px 120px; column-gap: var(--s3); align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.role-name { font-size: var(--fs-sub); }
+.role-did { color: var(--text-muted); }
+.role-figure { display: flex; flex-direction: column; gap: 4px; }
+.role-figure strong { font-size: var(--fs-title); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.role-figure span { color: var(--text-muted); font-size: var(--fs-small); line-height: 1.4; }
+.role-source { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-size: var(--fs-small); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.role-source:hover { color: var(--accent-3); }
+
 /* 프로젝트 카드 */
 .title-card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--surface); border-radius: var(--radius); overflow: hidden; color: var(--text); text-decoration: none; transition: transform 200ms var(--ease), box-shadow 200ms var(--ease); }
 a.title-card:hover, a.title-card:focus-visible { transform: scale(1.03); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6); z-index: 2; }
@@ -144,11 +155,14 @@ a.title-card:hover, a.title-card:focus-visible { transform: scale(1.03); box-sha
 .title-summary { font-weight: 600; }
 .title-result { color: var(--text-muted); flex: 1; }
 .title-more { margin-top: var(--s1); color: var(--text); font-size: var(--fs-small); font-weight: 700; }
-.title-card.is-locked { background: transparent; border: 1px dashed var(--line); }
-.title-card.is-locked .title-art { display: grid; place-items: center; background: var(--surface); }
+/* 세 번째 칸: 예고편. 키워드 하나와 Coming Soon만 보인다 */
+.title-card.is-locked { border: 1px solid var(--line); }
+.title-card.is-locked .title-art { display: grid; place-items: center; background: var(--accent); }
 .title-card.is-locked .title-art::after { display: none; }
-.lock { display: grid; place-items: center; gap: var(--s1); color: var(--text-muted); font-weight: 700; text-align: center; }
-.lock span { padding: 2px 10px; border: 1px solid var(--line-strong); border-radius: 4px; font-size: var(--fs-small); }
+.teaser { display: grid; justify-items: center; gap: var(--s1); text-align: center; }
+.teaser-label { color: var(--text-muted); font-size: var(--fs-small); font-weight: 700; }
+.teaser-keyword { color: var(--accent-3); font-size: var(--fs-display); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.teaser-soon { padding: 2px 10px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--text); font-size: var(--fs-small); font-weight: 700; }
 
 /* 결정 기록 카드 */
 .ep { width: 100%; height: 100%; display: flex; flex-direction: column; gap: var(--s1); padding: var(--s2) var(--s3) var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: transform 200ms var(--ease), border-color 200ms var(--ease), background-color 200ms var(--ease); }
@@ -159,10 +173,8 @@ a.title-card:hover, a.title-card:focus-visible { transform: scale(1.03); box-sha
 .ep-title { font-size: 17px; font-weight: 700; line-height: 1.45; flex: 1; }
 .ep-more { color: var(--text-muted); font-size: var(--fs-small); }
 
-.who { display: inline-flex; align-items: center; align-self: flex-start; min-height: 26px; padding: 0 var(--s1); border-radius: 4px; font-size: 13px; font-weight: 700; line-height: 1.3; }
-.who.is-me { background: var(--text); color: var(--bg); }
-.who.is-mix { background: transparent; color: var(--text); border: 1px solid var(--text); }
-.who.is-ai { background: transparent; color: var(--text-muted); border: 1px solid var(--line-strong); }
+/* 결정 카드의 배지: 그 결정이 PO의 어느 역할이었는지 */
+.area { display: inline-flex; align-items: center; align-self: flex-start; min-height: 24px; padding: 0 var(--s1); border-radius: 4px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 700; line-height: 1.3; }
 
 /* 상세 창 */
 .sheet { width: min(720px, calc(100vw - 32px)); max-height: calc(100dvh - 64px); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
@@ -268,8 +280,15 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 880px) {
   .about { grid-template-columns: 1fr; gap: var(--s3); }
+  .role { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s1); }
+  .role-name { grid-column: 1; }
+  .role-source { grid-column: 2; grid-row: 1; min-height: 28px; }
+  .role-did, .role-figure { grid-column: 1 / -1; }
+  .role-figure { flex-direction: row; align-items: baseline; gap: var(--s1); }
+  .role-figure strong { font-size: var(--fs-sub); }
 }
 @media (max-width: 760px) {
+  .billboard-tagline, .billboard-bg { white-space: normal; }
   /* 휴대폰: 카드가 적어 옆으로 넘기지 않고 세로로 쌓는다 (옆으로 숨긴 내용은 잘 안 본다) */
   .track { grid-template-columns: 1fr; }
   .strengths { grid-template-columns: 1fr; gap: var(--s1); margin-top: var(--s3); }

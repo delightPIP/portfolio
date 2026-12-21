@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { cases } from "@/content/cases";
 import DecisionRow from "@/components/DecisionRow";
 
-// 첫 화면: 빌보드(이름 · 직군 · 한 줄 소개 · 역량 3) → 프로젝트 줄 → 결정 기록 줄 → 소개 → 이 사이트의 결정 → 연락
+// 첫 화면: 빌보드(이름 · 직군 · 한 줄 소개 · 역량 3) → PO로서 한 일 → 프로젝트 줄 → 결정 기록 줄 → 소개 → 연락
 const featured = cases.find((c) => c.slug === "grep");
 // 빌보드 배경은 장식 그림이다. 글자가 적은 DoDay 다크 화면을 오른쪽에 깐다.
 const billboardArt = cases.find((c) => c.slug === "doday").art.src;
@@ -20,7 +20,11 @@ function TitleCard({ item }) {
             <strong>{item.title}</strong>
           </span>
         ) : (
-          <span className="lock"><strong>{item.title}</strong><span>준비 중</span></span>
+          <span className="teaser">
+            <span className="teaser-label">{item.title}</span>
+            <strong className="teaser-keyword">{item.keyword}</strong>
+            <span className="teaser-soon">{item.teaser}</span>
+          </span>
         )}
       </div>
       <div className="title-body">
@@ -72,6 +76,26 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="roles" className="row wrap-wide" aria-labelledby="roles-title">
+        <div className="row-head">
+          <h2 className="row-title" id="roles-title">PO로서 한 일</h2>
+          <span className="row-note">{site.rolesNote}</span>
+        </div>
+        <ul className="roles">
+          {site.roles.map((r) => (
+            <li className="role" key={r.name}>
+              <h3 className="role-name">{r.name}</h3>
+              <p className="role-did">{r.did}</p>
+              <p className="role-figure">
+                <strong>{r.figure}</strong>
+                <span>{r.caption}</span>
+              </p>
+              <Link className="role-source" href={`/projects/${r.slug}`} aria-label={`${r.name} 근거 — ${r.source} 케이스 보기`}>{r.source} →</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="projects" className="row wrap-wide" aria-labelledby="projects-title">
         <div className="row-head">
           <h2 className="row-title" id="projects-title">프로젝트</h2>
@@ -113,14 +137,6 @@ export default function Home() {
           </dl>
         </div>
       </section>
-
-      <DecisionRow
-        id="site-decisions"
-        title="이 사이트의 결정 기록"
-        note="AI와 만들면서 내가 정한 것과 AI 제안을 나눠 적었습니다"
-        items={site.siteDecisions}
-        limit={3}
-      />
 
       <div className="wrap-wide">
         <section id="contact" className="contact" aria-labelledby="contact-title">

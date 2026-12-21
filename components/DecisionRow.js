@@ -1,10 +1,9 @@
 "use client";
 
-// 결정 기록 한 줄. 카드에는 번호 · 날짜 · 누가 정했는지 · 정한 것이 늘 보이고,
-// 누르면 상세 창(dialog)에서 근거 · 고르지 않은 안 · 치른 값을 본다.
+// 결정 기록 한 줄. 카드에는 번호 · 날짜 · PO 역할 · 정한 것이 늘 보이고,
+// 누르면 상세 창(dialog)에서 근거 · 고르지 않은 안 · 치른 값 · 정한 사람을 본다.
 // 창은 브라우저 기본 <dialog>를 써서 Esc 닫기, 포커스 가두기, 닫은 뒤 카드로 포커스 복귀를 맡긴다.
 import { useEffect, useRef, useState } from "react";
-import { whoClass } from "./who";
 import RecordBody from "./RecordBody";
 
 export default function DecisionRow({ id, title, href, note, items, limit }) {
@@ -39,7 +38,7 @@ export default function DecisionRow({ id, title, href, note, items, limit }) {
                 <span className="ep-num">기록 {String(item.no ?? i + 1).padStart(2, "0")}</span>
                 <span className="ep-date">{item.date}</span>
               </span>
-              <span className={whoClass(item.who, item.whoLabel)}>{item.whoLabel}</span>
+              {item.area ? <span className="area">{item.area}</span> : null}
               <span className="ep-title">{item.title}</span>
               <span className="ep-more">근거 보기 →</span>
             </button>
@@ -67,7 +66,7 @@ export default function DecisionRow({ id, title, href, note, items, limit }) {
                 <span className="ep-num">기록 {String(d.no ?? open + 1).padStart(2, "0")}</span>
                 <span>{title}</span>
                 <span>{d.date}</span>
-                <span className={whoClass(d.who, d.whoLabel)}>{d.whoLabel}</span>
+                {d.area ? <span className="area">{d.area}</span> : null}
               </p>
               <h3 className="sheet-title" id={headingId}>{d.title}</h3>
             </div>

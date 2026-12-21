@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { cases, getCase } from "@/content/cases";
 import { site } from "@/content/site";
 import RecordBody from "@/components/RecordBody";
-import { whoClass } from "@/components/who";
 
 export const dynamicParams = false;
 
@@ -93,7 +92,7 @@ export default async function CasePage({ params }) {
                 <div>
                   <p className="episode-head">
                     <span className="ep-date">{d.date}</span>
-                    <span className={whoClass(d.who, d.whoLabel)}>{d.whoLabel}</span>
+                    {d.area ? <span className="area">{d.area}</span> : null}
                   </p>
                   <h3 className="episode-title">{d.title}</h3>
                   <RecordBody d={d} />
@@ -105,13 +104,13 @@ export default async function CasePage({ params }) {
 
         <Section n={3} id="process" title="과정">
           <div className="split">
-            <div className="box">
-              <h3>AI가 한 것</h3>
-              <ul className="dots">{c.process.ai.map((p) => <li key={p}>{p}</li>)}</ul>
-            </div>
             <div className="box is-accent">
               <h3>내가 결정한 것</h3>
               <ul className="dots">{c.process.me.map((p) => <li key={p}>{p}</li>)}</ul>
+            </div>
+            <div className="box">
+              <h3>AI가 한 것</h3>
+              <ul className="dots">{c.process.ai.map((p) => <li key={p}>{p}</li>)}</ul>
             </div>
           </div>
           <p className="note">{c.process.note}</p>
