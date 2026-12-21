@@ -8,24 +8,33 @@ export const metadata = {
   description: site.tagline,
 };
 
+export const viewport = {
+  themeColor: "#131417",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="ko">
       <body>
+        <a className="skip" href="#main">본문으로 건너뛰기</a>
         <header className="top">
           <div className="wrap-wide top-inner">
             <Link href="/" className="top-name">{site.name}</Link>
             <nav className="top-nav" aria-label="주요 메뉴">
               <Link href="/#projects">프로젝트</Link>
-              <Link href="/#about">소개</Link>
+              <Link href="/#about" className="opt">소개</Link>
               <Link href="/#decisions">결정 기록</Link>
               <Link href="/#contact">연락</Link>
             </nav>
           </div>
         </header>
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <footer className="foot">
-          <div className="wrap-wide small muted">© 2026 {site.name}</div>
+          <div className="wrap-wide small muted">
+            <span>© 2026 {site.name}</span>
+            <a href={site.contact.github}>GitHub</a>
+          </div>
         </footer>
       </body>
     </html>
