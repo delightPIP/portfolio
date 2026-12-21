@@ -262,8 +262,8 @@ export const cases = [
     teaser: "Coming Soon",
     summary: "4차 최종 프로젝트",
     kind: "다음 프로젝트",
-    meta: "4차, 3주",
-    cardResult: "3주 동안 만들어 이 칸에 케이스로 공개합니다.",
+    meta: "4차",
+    cardResult: "이 칸에 케이스로 공개합니다.",
   },
 ];
 
