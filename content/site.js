@@ -93,8 +93,8 @@ export const site = {
     },
   ],
   contact: {
-    // 이메일은 본인 확인 뒤 채운다. 비어 있으면 화면에 나오지 않는다.
-    email: "",
+    // 2026-12-21 본인이 정한 주소. 비우면 화면에서 이메일 버튼이 사라진다.
+    email: "devdelightpip@gmail.com",
     github: "https://github.com/delightPIP",
   },
 };
