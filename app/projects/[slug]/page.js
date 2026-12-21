@@ -13,13 +13,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const c = getCase(slug);
-  return c ? { title: `${c.title} — ${c.summary} · ${site.name}`, description: c.cardResult } : {};
+  return c ? { title: `${c.title} — ${c.summary} | ${site.name}`, description: c.cardResult } : {};
 }
 
 // 케이스는 모두 이 순서로 펼쳐 둔다. 위의 목차는 페이지 안 이동 링크다(내용을 숨기는 탭이 아니다).
 const steps = [
   ["problem", "문제"],
-  ["decisions", "내 역할 · 판단"],
+  ["decisions", "내 역할과 판단"],
   ["process", "과정"],
   ["result", "결과"],
   ["learned", "배운 점"],
@@ -83,7 +83,7 @@ export default async function CasePage({ params }) {
           <ul className="dots">{c.problem.points.map((p) => <li key={p}>{p}</li>)}</ul>
         </Section>
 
-        <Section n={2} id="decisions" title="내 역할 · 판단">
+        <Section n={2} id="decisions" title="내 역할과 판단">
           <p>{c.decisions.lead}</p>
           <ol className="episodes">
             {c.decisions.items.map((d, i) => (

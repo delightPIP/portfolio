@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { cases } from "@/content/cases";
 import DecisionRow from "@/components/DecisionRow";
 
-// 첫 화면: 빌보드(이름 · 직군 · 한 줄 소개 · 역량 3) → PO로서 한 일 → 프로젝트 줄 → 결정 기록 줄 → 소개 → 연락
+// 첫 화면: 빌보드(이름, 직군, 한 줄 소개, 역량 3) → PO로서 한 일 → 프로젝트 줄 → 결정 기록 줄 → 소개 → 연락
 const featured = cases.find((c) => c.slug === "grep");
 // 빌보드 배경은 장식 그림이다. 글자가 적은 DoDay 다크 화면을 오른쪽에 깐다.
 const billboardArt = cases.find((c) => c.slug === "doday").art.src;
@@ -113,7 +113,7 @@ export default function Home() {
             id={`decisions-${c.slug}`}
             title={`${c.title}의 결정 기록`}
             href={`/projects/${c.slug}#decisions`}
-            note={`방향을 바꾼 결정 ${c.decisions.items.length}건 중 3건 · 전부는 케이스에서`}
+            note={`방향을 바꾼 결정 ${c.decisions.items.length}건 중 3건, 전부는 케이스에서`}
             items={(c.home ?? [0, 1, 2]).map((i) => ({ ...c.decisions.items[i], no: i + 1 }))}
           />
         ))}

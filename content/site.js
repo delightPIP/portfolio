@@ -4,7 +4,7 @@ export const site = {
   role: "프로덕트 오너 (PO)",
   // 2026-12-21 본인이 쓴 문구(S-03 ~ S-22). 줄바꿈(\n)은 넓은 화면에서만 지킨다.
   tagline: "기획의 중요성을 아는 개발자에서,\n기획을 시작하는 PO로.",
-  background: "웹·앱 개발 5년 8개월의 경력,\n이제는 무엇을 만들지 고민해보고 싶습니다.",
+  background: "웹과 앱 개발 5년 8개월의 경력,\n이제는 무엇을 만들지 고민해보고 싶습니다.",
   strengths: [
     {
       title: "고객을 파악하고 정하기",
@@ -14,7 +14,7 @@ export const site = {
     {
       title: "일정에 맞게 조정하기",
       body: "DoDay 앱은 미리 계획한 3주보다 빠른 16일 만에 App Store에 공개했으며, grep은 8일 만에 데모를 발표했습니다.",
-      source: "DoDay · grep",
+      source: "DoDay, grep",
     },
     {
       title: "AI 에이전트를 똑똑한 팀원처럼",
@@ -39,9 +39,9 @@ export const site = {
   roles: [
     { name: "문제 정의", did: "설문 12명 중 “검색하면 대체로 바로 찾는다”에 동의한 응답자는 2명이었습니다. 저장한 자료를 다시 찾지 못하는 것을 문제로 정의했습니다.", figure: "12명", caption: "설문 응답", source: "grep", slug: "grep" },
     { name: "우선순위", did: "찾지 못한 사례 8건 중 6건이 저장 시점을 기억했습니다. 날짜로 찾는 기능을 가장 먼저 만들 항목(P1)에 넣었습니다.", figure: "8건 중 6건", caption: "저장 시점을 기억", source: "grep", slug: "grep" },
-    { name: "범위", did: "만들 것보다 만들지 않을 것을 먼저 정했습니다. DoDay에서는 결제 · 공유 · AI 요약 · 연속 일수 표시를 제외했습니다.", figure: "4가지", caption: "DoDay에서 제외한 기능", source: "DoDay", slug: "doday" },
-    { name: "정책 · 수용 기준", did: "정책 32건을 정하고 관리했습니다. 2차 QA(출시 전 검수)에서 데모를 막는 결함은 0건이었습니다.", figure: "32건", caption: "정하고 관리한 정책", source: "grep", slug: "grep" },
-    { name: "일정 · 출시", did: "DoDay는 기획서 승인 16일 만에 App Store에 공개했고, grep은 8일 만에 데모를 발표했습니다.", figure: "16일", caption: "기획서 승인에서 App Store 공개까지", source: "DoDay · grep", slug: "doday" },
+    { name: "범위", did: "만들 것보다 만들지 않을 것을 먼저 정했습니다. DoDay에서는 결제, 공유, AI 요약, 연속 일수 표시를 제외했습니다.", figure: "4가지", caption: "DoDay에서 제외한 기능", source: "DoDay", slug: "doday" },
+    { name: "정책과 수용 기준", did: "정책 32건을 정하고 관리했습니다. 2차 QA(출시 전 검수)에서 데모를 막는 결함은 0건이었습니다.", figure: "32건", caption: "정하고 관리한 정책", source: "grep", slug: "grep" },
+    { name: "일정과 출시", did: "DoDay는 기획서 승인 16일 만에 App Store에 공개했고, grep은 8일 만에 데모를 발표했습니다.", figure: "16일", caption: "기획서 승인에서 App Store 공개까지", source: "DoDay, grep", slug: "doday" },
   ],
   // 이 사이트를 만들며 내린 결정. 2026-12-21부터 첫 화면에 내보내지 않는다(AI 이야기만 있는 줄이라 뺌). 기록으로만 둔다.
   // 근거: prompts/, docs/위임로그/
@@ -73,15 +73,15 @@ export const site = {
     {
       date: "12.17",
       who: "me",
-      whoLabel: "내 결정 · 후보는 AI 제안",
+      whoLabel: "내 결정, 후보는 AI 제안",
       title: "사이트의 형식을 “결정 기록장”으로 정했습니다",
       why: "두 프로젝트에 결정 기록이 실제로 남아 있고, 사이트의 구조가 일하는 방식의 증거가 됩니다.",
-      rejected: "뺀 것부터 보여 주기 · 숫자에 한계 붙이기 · 개발자였던 PO, 세 가지 안",
+      rejected: "뺀 것부터 보여 주기, 숫자에 한계 붙이기, 개발자였던 PO, 세 가지 안",
     },
     {
       date: "12.17",
       who: "me",
-      whoLabel: "내 결정 · 후보는 AI 제안",
+      whoLabel: "내 결정, 후보는 AI 제안",
       title: "최종 프로젝트는 새로 만들지 않고, DoDay의 숫자를 재기로 했습니다",
       why: "두 프로젝트 모두 지표를 정하는 데서 멈췄습니다. 출시한 뒤 숫자를 보고 고친 경험이 비어 있습니다.",
       rejected: "grep에 실제 사용자를 붙여 “1분 안에 찾기”를 재는 안",
@@ -89,16 +89,16 @@ export const site = {
     {
       date: "12.19",
       who: "me",
-      whoLabel: "내 결정 · 형태는 AI 제안",
+      whoLabel: "내 결정, 형태는 AI 제안",
       title: "화면을 어두운 OTT 탐색 화면처럼 바꾸기로 했습니다",
-      why: "OTT 서비스 같은 느낌을 원했습니다. 어떻게 바꿀지(카드 3칸 · 케이스 6단계 · 결정 기록 형식은 두고 겉모습만)는 AI 기획안을 따랐습니다.",
+      why: "OTT 서비스 같은 느낌을 원했습니다. 어떻게 바꿀지(카드 3칸, 케이스 6단계, 결정 기록 형식은 두고 겉모습만)는 AI 기획안을 따랐습니다.",
       rejected: "12.17에 정한 흰 바탕의 문서형 화면",
     },
     {
       date: "12.19",
       who: "ai",
-      whoLabel: "AI 제안 · 확인 전",
-      title: "로고 · 빨간색 · 순위 숫자 · 저절로 움직이는 영상은 따라 하지 않았습니다",
+      whoLabel: "AI 제안, 확인 전",
+      title: "로고, 빨간색, 순위 숫자, 저절로 움직이는 영상은 따라 하지 않았습니다",
       why: "다른 회사 서비스처럼 보이지 않게, 지어낸 숫자가 생기지 않게, 휴대폰과 키보드로도 모두 보이게 하려는 것입니다. 레퍼런스 조사와 교차 검토에서 나온 안이고, 아직 내가 확인하지 않았습니다.",
       rejected: "OTT 서비스의 빨간색과 큰 순위 숫자를 그대로 쓰는 안",
     },

@@ -1,4 +1,4 @@
-// 결정 한 건의 근거 · 고르지 않은 안 · 남은 과제 · 정한 사람. 상세 창과 케이스 페이지가 함께 쓴다.
+// 결정 한 건의 근거, 고르지 않은 안, 남은 과제, 정한 사람. 상세 창과 케이스 페이지가 함께 쓴다.
 export default function RecordBody({ d }) {
   return (
     <dl className="record-body">

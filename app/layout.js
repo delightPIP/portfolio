@@ -4,7 +4,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 
 export const metadata = {
-  title: `${site.name} · ${site.role}`,
+  title: `${site.name} | ${site.role}`,
   description: site.tagline,
 };
 
