@@ -3,7 +3,7 @@
 프로덕트 오너(PO) 김태인의 포트폴리오 사이트입니다. 원티드 AI 네이티브 커리어 캠프 3차 프로젝트로 만들었고, 4차 최종 프로젝트까지 이어서 고칩니다.
 
 - 사이트: https://kimtaein-portfolio.vercel.app
-- 케이스: grep (완성) · DoDay (완성, 링크 확인 중) · 최종 프로젝트 (4차)
+- 케이스: grep (완성) · DoDay (완성) · 최종 프로젝트 (4차)
 
 ## 어떻게 만들었나
 
@@ -21,12 +21,12 @@ Next.js(웹사이트를 만드는 도구)로 만들었고, 글은 `content/` 폴
 |---|---|---|---|
 | 타겟 공고 · 역량 매트릭스 | Claude Code | [prompts/01_1일차_나를정리.md](prompts/01_1일차_나를정리.md) · 31일차 자소서 코치의 경험카드 5장 | 타겟 직군, 공고 3개, 케이스로 쓸 프로젝트 2개 |
 | 한 줄 소개 | Claude Code (제안) | brand.md | AI 제안 7개를 모두 고르지 않음. 1안을 임시로 두고 직접 쓰는 중 |
-| 디자인 규칙 | Claude Code | DESIGN.md(v1 → v2) · 기존 이력서 디자인 명세 | `[확인 필요: 강조색 확정]` |
+| 디자인 규칙 | Claude Code | DESIGN.md(v1 → v2) · 기존 이력서 디자인 명세 | 강조색 세 가지(`#182A4A` · `#318BBC` · `#75F7FA`) |
 | 첫 화면 · 카드 3칸 | Claude Code | [prompts/02_2일차_뼈대와케이스.md](prompts/02_2일차_뼈대와케이스.md) | 대표 역량 3개 |
 | grep 케이스 글 | Claude Code | 경험카드 05 · grep 결정 로그 85건 · 설문 결과 | 결정 기록 6건을 그대로 두기로 확정 |
 | DoDay 케이스 글 | Claude Code | 경험카드 05 · DoDay 결정 로그 D1~D100 · 지표 문서 | `[확인 필요: 결정 6건과 누가 정했는지 표시]` |
 | 사이트 컨셉 | Claude Code (후보 4개 제안) | [prompts/03_컨셉_결정기록장.md](prompts/03_컨셉_결정기록장.md) | 결정 기록장으로 정함 |
-| 화면 개편 (어두운 탐색 화면) | Claude Code 워크플로 (조사 4 + 교차 검토 3) · Playwright | [prompts/04_화면개편_레퍼런스.md](prompts/04_화면개편_레퍼런스.md) | 어두운 화면으로 바꾸기로 정함. `[확인 필요: 강조색 · 남은 질문]` → [docs/USER_QUESTIONS.md](docs/USER_QUESTIONS.md) |
+| 화면 개편 (어두운 탐색 화면) | Claude Code 워크플로 (조사 4 + 교차 검토 3) · Playwright | [prompts/04_화면개편_레퍼런스.md](prompts/04_화면개편_레퍼런스.md) | 어두운 화면으로 바꾸기로 정함. `[확인 필요: 남은 질문]` → [docs/USER_QUESTIONS.md](docs/USER_QUESTIONS.md) |
 
 AI 실수를 잡아 고친 사례는 [docs/위임로그/김태인.md](docs/위임로그/김태인.md)에 있습니다.
 
