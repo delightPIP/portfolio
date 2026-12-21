@@ -2,7 +2,7 @@
 
 프로덕트 오너(PO) 김태인의 포트폴리오 사이트입니다. 원티드 AI 네이티브 커리어 캠프 3차 프로젝트로 만들었고, 4차 최종 프로젝트까지 이어서 고칩니다.
 
-- 사이트: https://portfolio-seven-mu-x629cffazy.vercel.app
+- 사이트: https://kimtaein-portfolio.vercel.app
 - 케이스: grep (완성) · DoDay (완성, 링크 확인 중) · 최종 프로젝트 (4차)
 
 ## 어떻게 만들었나
