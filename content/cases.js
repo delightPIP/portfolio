@@ -258,7 +258,7 @@ export const cases = [
     status: "locked",
     title: "최종 프로젝트",
     // 예고편 카드(2026-12-21 본인 요청): 키워드와 Coming Soon만 보여 준다. 문구는 본인 검수 대상.
-    keyword: "AI",
+    keyword: "AI와 인간",
     teaser: "Coming Soon",
     summary: "4차 최종 프로젝트",
     kind: "다음 프로젝트",
