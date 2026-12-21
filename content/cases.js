@@ -1,5 +1,5 @@
 // 케이스는 모두 같은 틀로 쓴다: 문제 → 내 역할·판단(결정 기록) → 과정 → 결과 → 배운 점 → 링크
-// 결정 기록 한 건: date, area(PO 역할 — 카드 배지), who(me|ai|dev), whoLabel(상세에서만 보임), title, why, rejected(고르지 않은 안), cost(치른 값)
+// 결정 기록 한 건: date, area(PO 역할 — 카드 배지), who(me|ai|dev), whoLabel(상세에서만 보임), title, why, rejected(고르지 않은 안), cost(남은 과제)
 // 자료에 없는 숫자는 쓰지 않는다. 확인하지 못한 것은 todo 에 적고 화면에는 내보내지 않는다.
 
 export const cases = [
