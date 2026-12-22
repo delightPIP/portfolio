@@ -192,6 +192,12 @@ html:has(dialog[open]) { overflow: hidden; }
 /* 결정 상세(창 · 케이스 공통) */
 .record-body > div { display: grid; grid-template-columns: 112px 1fr; gap: var(--s2); padding: var(--s2) 0; border-top: 1px solid var(--line); }
 .record-body dt { color: var(--text-muted); font-size: var(--fs-small); line-height: 1.95; }
+.sources { list-style: none; padding: 0; margin: 0; }
+.sources li + li { margin-top: var(--s1); }
+.sources a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.source-note { display: block; color: var(--text-muted); font-size: var(--fs-small); }
+.problem-sources { margin-top: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--line); }
+.problem-sources-h { color: var(--text-muted); font-size: var(--fs-small); font-weight: 400; margin-bottom: var(--s1); }
 
 /* 소개 */
 .about { display: grid; grid-template-columns: 3fr 2fr; gap: var(--s4); }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { cases, getCase } from "@/content/cases";
 import { site } from "@/content/site";
 import RecordBody from "@/components/RecordBody";
+import Sources from "@/components/Sources";
 
 export const dynamicParams = false;
 
@@ -81,6 +82,12 @@ export default async function CasePage({ params }) {
         <Section n={1} id="problem" title="문제">
           <p className="lead">{c.problem.lead}</p>
           <ul className="dots">{c.problem.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          {c.problem.sources?.length ? (
+            <div className="problem-sources">
+              <h3 className="problem-sources-h">{c.problem.sourcesTitle ?? "참고한 연구"}</h3>
+              <Sources items={c.problem.sources} />
+            </div>
+          ) : null}
         </Section>
 
         <Section n={2} id="decisions" title="내 역할과 판단">
