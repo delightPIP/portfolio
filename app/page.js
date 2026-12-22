@@ -140,8 +140,8 @@ export default function Home() {
 
       <div className="wrap-wide">
         <section id="contact" className="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">연락</h2>
-          <p>케이스에 적은 결정에 대해 무엇이든 물어봐 주세요.</p>
+          <h2 id="contact-title">Contact</h2>
+          <p>채용이나 협업 제안은 이메일로 보내 주세요.</p>
           <div className="button-row">
             {site.contact.email ? (
               <a className="button is-primary" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>

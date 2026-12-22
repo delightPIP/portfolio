@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
               <Link href="/#projects">프로젝트</Link>
               <Link href="/#about" className="opt">소개</Link>
               <Link href="/#decisions">결정 기록</Link>
-              <Link href="/#contact">연락</Link>
+              <Link href="/#contact">Contact</Link>
             </nav>
           </div>
         </header>

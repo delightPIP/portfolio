@@ -169,7 +169,7 @@ export default async function CasePage({ params }) {
 
         <div className="contact next-case">
           <h2>다음으로</h2>
-          <p>다른 케이스를 보거나, 궁금한 결정을 물어봐 주세요.</p>
+          <p>다른 케이스도 이어서 볼 수 있습니다.</p>
           <div className="button-row">
             {next ? <Link className="button is-primary" href={`/projects/${next.slug}`}>{next.title} 케이스 보기</Link> : null}
             <Link className="button" href="/#contact">연락하기</Link>
