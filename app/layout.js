@@ -22,9 +22,10 @@ export default function RootLayout({ children }) {
           <div className="wrap-wide top-inner">
             <Link href="/" className="top-name">{site.name}</Link>
             <nav className="top-nav" aria-label="주요 메뉴">
-              <Link href="/#roles">역할</Link>
-              <Link href="/#projects">프로젝트</Link>
               <Link href="/#about" className="opt">소개</Link>
+              <Link href="/#career">경력</Link>
+              <Link href="/#projects">프로젝트</Link>
+              <Link href="/#roles" className="opt">역할</Link>
               <Link href="/#decisions">결정 기록</Link>
               <Link href="/#contact">Contact</Link>
             </nav>

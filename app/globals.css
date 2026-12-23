@@ -207,6 +207,24 @@ html:has(dialog[open]) { overflow: hidden; }
 .meta-list dt { color: var(--text-muted); font-size: var(--fs-small); }
 .meta-list dd { margin-top: 4px; }
 
+/* 경력 */
+.billboard-facts { margin-top: var(--s2); }
+.career { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.career-item { display: grid; grid-template-columns: 168px 240px minmax(0, 1fr); column-gap: var(--s3); align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.career-period { color: var(--text-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.career-role { font-size: var(--fs-sub); }
+.career-org { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-small); }
+.career-did { color: var(--text-muted); }
+.career-extras { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--s4); margin-top: var(--s3); }
+.career-extras dt { color: var(--text-muted); font-size: var(--fs-small); }
+.career-extras dd { margin: 4px 0 0; }
+.career-extras ul { margin: 0; padding: 0; list-style: none; }
+.career-extras li + li { margin-top: 4px; }
+@media (max-width: 900px) {
+  .career-item { grid-template-columns: 1fr; row-gap: 6px; }
+  .career-extras { grid-template-columns: 1fr; }
+}
+
 /* 연락 */
 .contact { margin-top: var(--section-gap); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .contact h2 { font-size: var(--fs-title); }

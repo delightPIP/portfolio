@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { cases } from "@/content/cases";
 import DecisionRow from "@/components/DecisionRow";
 
-// 첫 화면: 빌보드(이름, 직군, 한 줄 소개, 역량 3) → PO로서 한 일 → 프로젝트 줄 → 결정 기록 줄 → 소개 → 연락
+// 첫 화면: 빌보드(이름, 직군, 한 줄 소개, 경력 요약 칩, 역량 3) → 소개 → 경력 → 프로젝트 줄 → PO로서 한 일 → 결정 기록 줄 → 연락
 const featured = cases.find((c) => c.slug === "grep");
 // 빌보드 배경은 장식 그림이다. 글자가 적은 DoDay 다크 화면을 오른쪽에 깐다.
 const billboardArt = cases.find((c) => c.slug === "doday").art.src;
@@ -58,9 +58,12 @@ export default function Home() {
           <h1 className="billboard-name" id="who">{site.name}</h1>
           <p className="billboard-tagline">{site.tagline}</p>
           <p className="billboard-bg">{site.background}</p>
+          <ul className="facts billboard-facts" aria-label="경력 요약">
+            {site.facts.map((f) => <li className="fact" key={f}>{f}</li>)}
+          </ul>
           <div className="button-row">
             <Link className="button is-primary" href={`/projects/${featured.slug}`}>대표 케이스 보기</Link>
-            <a className="button" href="#contact">연락하기</a>
+            <a className="button" href="#career">경력 보기</a>
           </div>
           <h2 className="sr-only">대표 역량 3</h2>
           <ol className="strengths">
@@ -74,6 +77,60 @@ export default function Home() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section id="about" className="row wrap-wide" aria-labelledby="about-title">
+        <div className="row-head">
+          <h2 className="row-title" id="about-title">소개</h2>
+        </div>
+        <div className="about">
+          <div className="prose">
+            {site.about.map((p) => <p key={p}>{p}</p>)}
+          </div>
+          <dl className="meta-list">
+            {site.tools.map((t) => (
+              <div key={t.label}>
+                <dt>{t.label}</dt>
+                <dd>{t.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section id="career" className="row wrap-wide" aria-labelledby="career-title">
+        <div className="row-head">
+          <h2 className="row-title" id="career-title">경력</h2>
+        </div>
+        <ol className="career">
+          {site.career.map((c) => (
+            <li className="career-item" key={c.period}>
+              <span className="career-period">{c.period}</span>
+              <div className="career-who">
+                <h3 className="career-role">{c.role}</h3>
+                <span className="career-org">{c.org}</span>
+              </div>
+              <p className="career-did">{c.did}</p>
+            </li>
+          ))}
+        </ol>
+        <dl className="career-extras">
+          {site.extras.map((x) => (
+            <div key={x.label}>
+              <dt>{x.label}</dt>
+              <dd><ul>{x.items.map((i) => <li key={i}>{i}</li>)}</ul></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="projects" className="row wrap-wide" aria-labelledby="projects-title">
+        <div className="row-head">
+          <h2 className="row-title" id="projects-title">프로젝트</h2>
+        </div>
+        <ul className="track">
+          {cases.map((c) => <li key={c.slug}><TitleCard item={c} /></li>)}
+        </ul>
       </section>
 
       <section id="roles" className="row wrap-wide" aria-labelledby="roles-title">
@@ -96,15 +153,6 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id="projects" className="row wrap-wide" aria-labelledby="projects-title">
-        <div className="row-head">
-          <h2 className="row-title" id="projects-title">프로젝트</h2>
-        </div>
-        <ul className="track">
-          {cases.map((c) => <li key={c.slug}><TitleCard item={c} /></li>)}
-        </ul>
-      </section>
-
       <div id="decisions">
         {done.map((c) => (
           <DecisionRow
@@ -116,25 +164,6 @@ export default function Home() {
           />
         ))}
       </div>
-
-      <section id="about" className="row wrap-wide" aria-labelledby="about-title">
-        <div className="row-head">
-          <h2 className="row-title" id="about-title">소개</h2>
-        </div>
-        <div className="about">
-          <div className="prose">
-            {site.about.map((p) => <p key={p}>{p}</p>)}
-          </div>
-          <dl className="meta-list">
-            {site.tools.map((t) => (
-              <div key={t.label}>
-                <dt>{t.label}</dt>
-                <dd>{t.items}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
 
       <div className="wrap-wide">
         <section id="contact" className="contact" aria-labelledby="contact-title">
