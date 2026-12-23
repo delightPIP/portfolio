@@ -194,6 +194,15 @@ export const cases = [
           basis: "판단 (제품 원칙)",
           why: "하지 못한 일을 드러내는 표현은 기록을 그만두게 한다고 판단했습니다. 기록률과 같은 수치는 내부 측정에만 활용합니다. 같은 이유로 계획 이행률은 제품의 목표 지표에서 제외했습니다. 목표로 삼으면 사용자가 계획을 낮게 잡게 되기 때문입니다.",
           rejected: "하루를 마감할 때만 이행률을 보여 주는 안",
+          // 2026-12-23 본인 요청으로 붙였다. 결정할 때 인용한 출처가 아니라 뒤에 찾은 연구라서 sources 가 아닌 related 에 둔다.
+          // 원문 4쪽에서 확인: "managers will attempt to set targets that are easily reachable"
+          related: [
+            {
+              label: "Jensen (2003), European Financial Management",
+              href: "https://ideas.repec.org/a/bla/eufman/v9y2003i3p379-406.html",
+              note: "목표 달성 여부에 보상을 걸면 사람들은 쉽게 닿을 수 있는 목표를 잡으려 한다고 분석한 논문입니다. 회사의 예산 목표를 다룬 연구이며, 이 결정을 내린 뒤에 찾았습니다.",
+            },
+          ],
         },
         {
           date: "11.24",
