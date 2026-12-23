@@ -20,7 +20,7 @@ export const site = {
       source: "DoDay, grep",
     },
     {
-      title: "AI 에이전트를 똑똑한 팀원처럼 적재적소에 투입하기",
+      title: "AI 에이전트를 상황에 맞게 팀원처럼 투입하기",
       body: "AI에게는 보조 업무를 맡기고 기록하게 하고, 결정은 제가 직접하고 다시 일을 맡깁니다.",
       source: "grep",
     },
