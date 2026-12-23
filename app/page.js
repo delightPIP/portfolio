@@ -53,7 +53,6 @@ export default function Home() {
         <div className="wrap-wide billboard-inner">
           <p className="billboard-role">
             <span className="mark">{site.role}</span>
-            <span>개발 5년 8개월 → PO</span>
           </p>
           <h1 className="billboard-name" id="who">{site.name}</h1>
           <p className="billboard-tagline">{site.tagline}</p>
@@ -131,7 +130,7 @@ export default function Home() {
 
       <section id="roles" className="row wrap-wide" aria-labelledby="roles-title">
         <div className="row-head">
-          <h2 className="row-title" id="roles-title">PO로서 한 일</h2>
+          <h2 className="row-title" id="roles-title">맡은 역할</h2>
           <span className="row-note">{site.rolesNote}</span>
         </div>
         <ul className="roles">
