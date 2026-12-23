@@ -81,6 +81,8 @@ a:hover { text-decoration-thickness: 2px; }
 @supports (backdrop-filter: blur(8px)) { .top { background: rgba(19, 20, 23, 0.8); backdrop-filter: blur(8px); } }
 .top-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: var(--s2); }
 .top-name { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; color: var(--text); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.top-slogan { margin-right: 8px; color: var(--text-muted); font-size: var(--fs-body, 16px); font-weight: 600; letter-spacing: -0.01em; }
+@media (max-width: 900px) { .top-slogan { display: none; } }
 .top-nav { display: flex; gap: var(--s1); }
 .top-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s1); color: var(--text-muted); font-size: var(--fs-small); text-decoration: none; white-space: nowrap; }
 .top-nav a:hover { color: var(--text); }

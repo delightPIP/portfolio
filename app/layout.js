@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
         <a className="skip" href="#main">본문으로 건너뛰기</a>
         <header className="top">
           <div className="wrap-wide top-inner">
-            <Link href="/" className="top-name">{site.name}</Link>
+            <Link href="/" className="top-name"><span className="top-slogan">{site.slogan}</span>{site.name}</Link>
             <nav className="top-nav" aria-label="주요 메뉴">
               <Link href="/#about" className="opt">소개</Link>
               <Link href="/#career">경력</Link>
