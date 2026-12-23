@@ -208,7 +208,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .meta-list dd { margin-top: 4px; }
 
 /* 경력 */
-.billboard-facts { margin-top: var(--s2); }
 .career { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .career-item { display: grid; grid-template-columns: 168px 240px minmax(0, 1fr); column-gap: var(--s3); align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .career-period { color: var(--text-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
