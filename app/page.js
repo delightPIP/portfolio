@@ -69,7 +69,6 @@ export default function Home() {
                 <span className="strength-no">역량 {String(i + 1).padStart(2, "0")}</span>
                 <h3 className="strength-title">{s.title}</h3>
                 <p className="strength-body">{s.body}</p>
-                <span className="strength-source">근거: {s.source}</span>
               </li>
             ))}
           </ol>
