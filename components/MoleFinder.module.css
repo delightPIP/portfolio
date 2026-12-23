@@ -1,0 +1,128 @@
+/* grep 체험 칸. 땅을 옆에서 자른 장면이다.
+   흙색(#7a4a2a, #3a2416, #24160d)은 두더지 그림의 흙더미 색에서 가져와 어둡게 낮춘 것이다.
+   그 밖의 색은 globals.css 변수를 쓴다. 고정폭 글꼴은 grep의 로그 카드 표기를 따른 것이다. */
+.stage { margin-top: var(--s4); }
+.intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
+.h { font-size: var(--fs-hero); letter-spacing: -0.02em; }
+.lede { color: var(--text-muted); }
+
+.spread { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--s3); margin-top: var(--s3); align-items: stretch; }
+
+.scene { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+
+/* 땅 위 */
+.sky { position: relative; height: 150px; }
+.mole {
+  position: absolute; bottom: -24px; width: 128px; height: 128px; margin-left: -64px; z-index: 2;
+  image-rendering: pixelated; pointer-events: none;
+  transition: left 0.85s var(--ease);
+}
+.digging { animation: dig 0.22s steps(2) infinite; }
+.ready { animation: hop 0.5s steps(2) infinite; }
+.happy { animation: hop 0.3s steps(2) 3; }
+@keyframes hop { 50% { transform: translateY(-6px); } }
+
+/* 끌어다 놓을 파일. 종이 색은 묻힌 자료(.doc)와 같다. */
+.file {
+  position: absolute; left: 7%; top: 14px; z-index: 3; width: 104px; padding: 4px 0 0;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: transform 0.25s var(--ease);
+}
+.held { cursor: grabbing; transition: none; }
+.held .page { box-shadow: inset -6px 0 0 #a89f8c, inset 0 6px 0 #e9e2d2, 8px 10px 0 rgb(0 0 0 / 0.35); }
+.page {
+  position: relative; display: flex; flex-direction: column; gap: 6px; width: 60px; height: 76px; padding: 16px 10px 0;
+  background: #cfc6b4; box-shadow: inset -6px 0 0 #a89f8c, inset 0 6px 0 #e9e2d2;
+  clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%);
+}
+.page i { display: block; height: 4px; background: #8a8170; }
+.page i:nth-child(2) { width: 70%; }
+.page i:nth-child(3) { width: 85%; }
+.page b { position: absolute; left: 6px; bottom: 6px; padding: 1px 4px; font: 700 11px/1.3 ui-monospace, Menlo, Consolas, monospace; color: #e9e2d2; background: #3a2416; }
+.fileName { font-size: 13px; line-height: 1.3; text-align: center; color: var(--text); word-break: keep-all; }
+/* 두더지가 받으면 두더지 쪽으로 빨려 들어간다 */
+.taken { left: 84%; top: 70px; margin-left: -52px; transform: scale(0.1); opacity: 0; transition: left 0.3s var(--ease), top 0.3s var(--ease), transform 0.35s var(--ease), opacity 0.35s; pointer-events: none; }
+
+.hint { position: absolute; left: calc(7% + 116px); top: 46px; padding-left: 44px; color: var(--accent-3); font-size: var(--fs-small); transition: opacity 0.2s; }
+.hint::before { content: ""; position: absolute; left: 0; top: 50%; width: 34px; border-top: 2px dashed var(--accent-3); animation: nudge 1.2s var(--ease) infinite; }
+@keyframes nudge { 50% { transform: translateX(6px); } }
+.gone { opacity: 0; }
+@keyframes dig { 50% { transform: translateY(3px) scaleX(1.06); } }
+
+/* 땅속: 위는 겉흙, 아래는 속흙. 픽셀 그림과 맞게 경계를 딱 끊는다. */
+.soil {
+  position: relative; height: 116px;
+  background:
+    linear-gradient(#7a4a2a 0 8px, #3a2416 8px 44px, #24160d 44px);
+}
+/* 흙 속 돌멩이 */
+.soil::after {
+  content: ""; position: absolute; left: 0; top: 0; width: 4px; height: 4px; background: transparent;
+  box-shadow: 9vw 30px #5a3a24, 22vw 70px #3a2416, 31vw 24px #5a3a24, 40vw 86px #3a2416, 6vw 92px #3a2416, 47vw 52px #5a3a24, 17vw 54px #5a3a24;
+}
+
+/* 묻힌 자료: 그 시점 자리에 종이가 묻혀 있다 */
+.cache { position: absolute; top: 56px; display: flex; gap: 6px; transform: translateX(-50%); transition: transform 0.45s var(--ease), opacity 0.3s; opacity: 0.55; }
+.doc { width: 18px; height: 22px; background: #cfc6b4; box-shadow: inset -4px 0 0 #a89f8c, inset 0 4px 0 #e9e2d2; }
+.lifted { transform: translate(-50%, -34px); opacity: 1; }
+.unborn { opacity: 0; transform: translate(-50%, -40px); }
+
+/* 시간 축 */
+.axis { position: relative; height: 76px; background: #24160d; }
+.axis::before { content: ""; position: absolute; left: 6%; right: 6%; top: 0; border-top: 2px dashed rgb(207 198 180 / 0.35); }
+.when {
+  position: absolute; top: 14px; transform: translateX(-50%);
+  min-width: 96px; min-height: 48px; padding: 0 var(--s2);
+  color: var(--text); background: var(--bg); border: 2px solid var(--line-strong); border-radius: 4px;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.when::before { content: ""; position: absolute; left: 50%; top: -16px; height: 14px; border-left: 2px solid rgb(207 198 180 / 0.6); }
+.when:hover { border-color: var(--accent-3); }
+.when { transition: opacity 0.4s, transform 0.4s var(--ease); }
+.when:disabled { opacity: 0; pointer-events: none; }
+.when[aria-pressed="true"] { color: var(--bg); background: var(--accent-3); border-color: var(--accent-3); }
+.when:focus-visible { outline: 2px solid var(--accent-3); outline-offset: 3px; }
+
+/* 로그 카드 */
+.card {
+  display: flex; flex-direction: column; min-height: 240px; padding: var(--s3);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "D2Coding", monospace; font-size: 15px; line-height: 1.6;
+}
+.cardName { color: var(--text-muted); font-size: 13px; }
+.ok { margin-top: var(--s2); color: var(--accent-3); white-space: pre-wrap; }
+.items { margin: var(--s2) 0 0; padding: 0; list-style: none; }
+.items li { border-top: 1px solid var(--line); animation: rise 0.35s var(--ease) backwards; }
+.item { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 44px; padding: 8px 0; color: var(--text); background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+.item:hover .name, .item[aria-expanded="true"] .name { color: var(--accent-3); text-decoration: underline; text-underline-offset: 4px; }
+.item:focus-visible, .alt:focus-visible, .again:focus-visible { outline: 2px solid var(--accent-3); outline-offset: 2px; }
+.detail { margin: 0 0 10px; padding: 10px 12px; background: var(--surface); border-radius: 4px; }
+.detail div { display: flex; gap: 12px; }
+.detail dt { flex: none; width: 5.5em; color: var(--text-muted); }
+.detail dd { margin: 0; }
+.formats { margin-top: 6px; color: var(--text-muted); }
+.alt { align-self: flex-start; min-height: 44px; margin-top: auto; padding: 0; color: var(--text-muted); background: none; border: 0; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.again { min-height: 44px; padding: 0 4px; color: var(--accent-3); background: none; border: 0; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.kind { flex: none; width: 4.5em; color: var(--text-muted); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.next { margin-top: auto; padding-top: var(--s2); color: var(--text-muted); }
+.wait { margin-top: var(--s2); color: var(--text-muted); }
+
+.note { margin-top: var(--s2); color: var(--text-muted); font-size: var(--fs-small); }
+
+@media (max-width: 900px) {
+  .spread { grid-template-columns: 1fr; }
+  .card { min-height: 200px; }
+}
+@media (max-width: 640px) {
+  .sky { height: 120px; }
+  .mole { width: 96px; height: 96px; margin-left: -48px; bottom: -18px; }
+  .when { min-width: 80px; padding: 0 10px; }
+  .file { left: 3%; top: 6px; width: 92px; }
+  .page { width: 48px; height: 62px; padding: 13px 8px 0; gap: 5px; }
+  .hint { left: calc(3% + 98px); top: 34px; padding-left: 30px; }
+  .hint::before { width: 22px; }
+  .taken { top: 50px; margin-left: -46px; }
+  .card { padding: var(--s2); font-size: 14px; }
+}

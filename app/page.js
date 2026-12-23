@@ -99,7 +99,6 @@ export default function Home() {
       <section id="projects" className="row wrap-wide" aria-labelledby="projects-title">
         <div className="row-head">
           <h2 className="row-title" id="projects-title">프로젝트</h2>
-          <span className="row-note">{site.concept}</span>
         </div>
         <ul className="track">
           {cases.map((c) => <li key={c.slug}><TitleCard item={c} /></li>)}
@@ -113,7 +112,6 @@ export default function Home() {
             id={`decisions-${c.slug}`}
             title={`${c.title}의 결정 기록`}
             href={`/projects/${c.slug}#decisions`}
-            note={`방향을 바꾼 결정 ${c.decisions.items.length}건 중 3건, 전부는 케이스에서`}
             items={(c.home ?? [0, 1, 2]).map((i) => ({ ...c.decisions.items[i], no: i + 1 }))}
           />
         ))}

@@ -4,6 +4,11 @@ import { cases, getCase } from "@/content/cases";
 import { site } from "@/content/site";
 import RecordBody from "@/components/RecordBody";
 import Sources from "@/components/Sources";
+import MoleFinder from "@/components/MoleFinder";
+import TodayDemo from "@/components/TodayDemo";
+
+// 케이스마다 서비스의 모습을 직접 만져 보는 칸. 그림과 글꼴은 각 서비스 저장소의 것을 쓴다.
+const demos = { grep: MoleFinder, doday: TodayDemo };
 
 export const dynamicParams = false;
 
@@ -43,6 +48,7 @@ export default async function CasePage({ params }) {
   if (!c) notFound();
   const primaryLink = c.links[0];
   const next = cases.find((x) => x.status === "done" && x.slug !== c.slug);
+  const Demo = demos[c.slug];
 
   return (
     <article>
@@ -77,6 +83,8 @@ export default async function CasePage({ params }) {
           {steps.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </div>
       </nav>
+
+      {Demo ? <div className="wrap-wide"><Demo /></div> : null}
 
       <div className="wrap">
         <Section n={1} id="problem" title="문제">

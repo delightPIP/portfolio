@@ -28,7 +28,7 @@ export default function DecisionRow({ id, title, href, note, items, limit }) {
         <h2 className="row-title" id={`${id}-title`}>
           {href ? <a href={href}>{title} ›</a> : title}
         </h2>
-        <span className="row-note">{note}</span>
+        {note ? <span className="row-note">{note}</span> : null}
       </div>
       <ol className="track">
         {shown.map((item, i) => (
